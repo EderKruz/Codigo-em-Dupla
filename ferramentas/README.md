@@ -24,4 +24,6 @@ Requisitos: Python 3, LibreOffice e poppler-utils (`pdftotext`).
 | `sumario_campo.py` | Converte um sumário escrito à mão em campo de sumário do Word |
 | `miolo_cinza.py` | Converte cores de texto, fundos e bordas do .docx para tons de cinza |
 
+Fonte do miolo: o .docx pede Georgia. A paginação do livro foi feita com DejaVu Serif no lugar dela; se o sistema tiver outra substituta (Gelasio, por exemplo), o número de páginas muda. Copie `livro/fonts.conf` para `~/.config/fontconfig/fonts.conf` e rode `fc-cache -f` antes de gerar o PDF.
+
 Fluxo recomendado depois de qualquer mudança no texto: gerar o PDF, recalcular o índice, gerar o PDF de novo e conferir se o índice não mudou (se mudou, repetir uma vez).

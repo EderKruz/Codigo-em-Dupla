@@ -13,4 +13,5 @@
 - [ ] Custos de licença, inferência, infraestrutura, treinamento e governança estão visíveis.
 - [ ] O painel não transforma adoção, prompts, commits ou linhas em metas de desempenho.
 - [ ] Há critérios explícitos para ampliar, adaptar, restringir ou abandonar um uso.
+- [ ] Parte da capacidade liberada pelo agente é reservada para refatoração e simplificação, e não apenas para novas funcionalidades.
 - [ ] O caso econômico é atualizado com evidência local, e não apenas com percentuais externos.

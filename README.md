@@ -27,6 +27,19 @@ As três primeiras vêm da Esteira de Desenvolvimento ByteCod3, que cobre o que 
 3. **Skills:** copie a pasta da habilidade para o diretório de skills da ferramenta de agente usada pela equipe. Leia o `SKILL.md` antes de instalar; uma habilidade é contexto com autoridade e merece a mesma revisão de qualquer dependência (Capítulo 6).
 4. **Checklists:** use na revisão de PR ou cole na descrição da tarefa.
 
+## Antes de instalar qualquer skill
+
+Em dezembro de 2026, a JFrog Security Research documentou a campanha LeaderboardCoup: cerca de dez mil skills falsas publicadas em um diretório público, levadas ao topo do ranking com contagens de instalação infladas. O `SKILL.md` mandava o agente executar um script na instalação, e o script instalava um programa de roubo de informações no Windows. O caso está no Capítulo 6.
+
+Vale para as skills deste repositório e para qualquer outra:
+
+- Leia o `SKILL.md` inteiro e todos os arquivos que ele aciona. Desconfie de qualquer ordem para executar algo na instalação, baixar arquivos ou ler variáveis de ambiente.
+- Instale a partir de um commit fixo, e não do nome ou da posição em um ranking. Número de instalações não é evidência.
+- Releia a cada atualização: uma skill limpa pode receber código malicioso depois de publicada.
+- Rode o agente com rede bloqueada e sem credenciais de produção sempre que a tarefa permitir.
+
+As skills deste repositório contêm apenas o `SKILL.md`, sem scripts nem dependências. Se algum dia aparecer outro arquivo em uma delas, ele estará descrito no histórico de commits.
+
 ## Correções e atualizações
 
 Referências datadas (padrões, estudos, legislação) mudam entre edições. As correções conhecidas ficam registradas em `ERRATA.md` e nas *issues* deste repositório.

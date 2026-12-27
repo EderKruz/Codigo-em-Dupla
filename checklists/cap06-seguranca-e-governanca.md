@@ -12,6 +12,7 @@
 - [ ] Credenciais são temporárias, revogáveis e limitadas por recurso e operação.
 - [ ] A rede é bloqueada por padrão e liberada só para destinos e métodos necessários.
 - [ ] Ferramentas e conectores têm contratos estreitos, origem verificada e inventário.
+- [ ] Habilidades de terceiros foram lidas antes da instalação, têm versão fixada e passam por nova revisão a cada atualização.
 - [ ] Ambientes são isolados, efêmeros e não preservam estado não autorizado.
 - [ ] A memória tem origem, escopo, finalidade, expiração, correção e exclusão.
 - [ ] A proveniência dos artefatos gerados é registrada, e quem integra responde por eles.
