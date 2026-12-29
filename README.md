@@ -28,7 +28,7 @@ As três primeiras vêm da Esteira de Desenvolvimento ByteCod3, que cobre o que 
 2. **AGENTS.md:** copie para a raiz do repositório e substitua cada trecho entre colchetes. Mantenha curto, com dono e data de revisão.
 3. **Skills:** copie a pasta da habilidade para o diretório de skills da ferramenta de agente usada pela equipe. Leia o `SKILL.md` antes de instalar; uma habilidade é contexto com autoridade e merece a mesma revisão de qualquer dependência (Capítulo 6).
 4. **Checklists:** use na revisão de PR ou cole na descrição da tarefa.
-5. **DUPLA CLI:** siga o [guia de início rápido](GUIA_INICIO_RAPIDO.md) ou consulte o [guia de comandos](dupla_cli/README.md). Com Python 3.10 ou superior, execute `python -m dupla_cli --help` na raiz desta cópia do repositório.
+5. **DUPLA CLI:** siga o [guia de início rápido](GUIA_INICIO_RAPIDO.md) ou consulte o [guia de comandos](dupla_cli/README.md). Com Python 3.10 ou superior, instale pelo [PyPI](https://pypi.org/project/codigo-em-dupla-cli/) com `python -m pip install codigo-em-dupla-cli` e execute `dupla --help` no ambiente virtual ativo.
 6. **Exemplo e laboratório:** acompanhe o [caso de alteração de telefone](exemplos/alteracao-telefone/README.md) e pratique no [laboratório de revisão](laboratorio/README.md).
 
 ## Antes de instalar qualquer skill
