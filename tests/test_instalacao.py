@@ -1,6 +1,7 @@
 """Teste opt-in: cria um venv temporário e instala o projeto com pip."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,12 +20,18 @@ class TesteInstalacao(unittest.TestCase):
             pasta = Path(temp)
             ambiente = pasta / "ambiente"
             destino = pasta / "projeto"
+            fonte = pasta / "fonte"
             destino.mkdir()
+            fonte.mkdir()
+            for nome in ("dupla_cli", "modelos"):
+                shutil.copytree(ROOT / nome, fonte / nome, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            for nome in ("pyproject.toml", "LICENSE"):
+                shutil.copyfile(ROOT / nome, fonte / nome)
             subprocess.run([sys.executable, "-m", "venv", str(ambiente)], check=True, capture_output=True, env=env)
             scripts = ambiente / ("Scripts" if os.name == "nt" else "bin")
             python = scripts / ("python.exe" if os.name == "nt" else "python")
             comando = scripts / ("dupla.exe" if os.name == "nt" else "dupla")
-            instalacao = subprocess.run([str(python), "-m", "pip", "install", "--no-deps", str(ROOT)],
+            instalacao = subprocess.run([str(python), "-m", "pip", "install", "--no-deps", str(fonte)],
                                         cwd=pasta, capture_output=True, text=True, encoding="utf-8", env=env, timeout=180)
             self.assertEqual(instalacao.returncode, 0, instalacao.stdout + instalacao.stderr)
             for args in (("iniciar",), ("impacto", "analise-01")):

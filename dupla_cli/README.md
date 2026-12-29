@@ -78,6 +78,6 @@ Na raiz do repositório:
 python -m unittest discover -s tests -v
 ```
 
-O teste de instalação é opcional porque cria um ambiente virtual e o `pip` pode precisar baixar o setuptools. No PowerShell, execute `$env:DUPLA_TESTAR_INSTALACAO = '1'` e, em seguida, `python -m unittest discover -s tests -p test_instalacao.py -v`. Em shells Unix, execute `DUPLA_TESTAR_INSTALACAO=1 python -m unittest discover -s tests -p test_instalacao.py -v`.
+O teste de instalação é opcional porque cria um ambiente virtual e o `pip` pode precisar baixar o setuptools. Ele constrói o pacote a partir de uma cópia temporária dos arquivos necessários, sem gerar artefatos de construção no repositório. No PowerShell, execute `$env:DUPLA_TESTAR_INSTALACAO = '1'` e, em seguida, `python -m unittest discover -s tests -p test_instalacao.py -v`. Em shells Unix, execute `DUPLA_TESTAR_INSTALACAO=1 python -m unittest discover -s tests -p test_instalacao.py -v`.
 
 Os modelos são distribuídos sob a licença informada no `LICENSE` da raiz; os arquivos copiados preservam a atribuição original. O código segue a licença do repositório nesta versão.
