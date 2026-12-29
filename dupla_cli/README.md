@@ -4,7 +4,7 @@ Ferramenta local para criar artefatos do Método DUPLA a partir dos modelos de *
 
 ## Requisitos e execução
 
-Python 3.10 ou superior. Não há dependências externas em tempo de execução. Você pode executar a CLI na raiz de uma cópia do repositório, instalá-la em um ambiente virtual ou criar um arquivo portátil, conforme as seções abaixo.
+Python 3.10 ou superior. Não há dependências externas em tempo de execução. Você pode instalá-la pelo PyPI, executá-la na raiz de uma cópia do repositório, instalá-la a partir do código-fonte ou criar um arquivo portátil, conforme as seções abaixo.
 
 No Windows, se `python` não estiver disponível, use `py` no lugar. Para destinos com espaços, use aspas. Os exemplos abaixo usam `./meu-projeto` como diretório de destino, previamente existente.
 
@@ -38,6 +38,17 @@ Cada `--item` recebe alegação, evidência, resultado (`passou`, `falhou` ou `n
 O comando `impacto` copia o modelo A.9 da Tabela 37 para `docs/dupla/impactos/`. Preencha os campos de decisão, pessoas afetadas, alternativas, dados, distribuição de erros, proteções, evidências, autoridade e validade com as pessoas responsáveis. O arquivo gerado não constitui uma aprovação.
 
 `status` informa se contrato, prontidão e dossiê existem para o identificador e procura alguns marcadores de pendência. A busca é textual e pode não identificar todas as pendências; não verifica a qualidade dos documentos. `relatorio` reúne o conteúdo dos três arquivos em Markdown; ausências são indicadas. Revise os dados antes de compartilhar. Ele não modifica os artefatos nem envia informações.
+
+## Instalação pelo PyPI
+
+Com um ambiente virtual ativo, instale a versão publicada e confira os comandos:
+
+```bash
+python -m pip install codigo-em-dupla-cli
+dupla --help
+```
+
+O [guia de início rápido](../GUIA_INICIO_RAPIDO.md) mostra como criar e ativar o ambiente no Windows, Linux e macOS. Para atualizar uma instalação feita pelo PyPI, execute `python -m pip install --upgrade codigo-em-dupla-cli` no ambiente ativo.
 
 ## Arquivo portátil
 
@@ -81,7 +92,7 @@ dupla iniciar --destino "./meu-projeto" --previa
 dupla contrato tarefa-01 --destino "./meu-projeto"
 ```
 
-Os comandos `python -m dupla_cli` continuam disponíveis. Para atualizar, obtenha a nova versão do repositório e repita a instalação. Essa instalação local não publica o projeto em um índice nem disponibiliza automaticamente novas versões.
+Os comandos `python -m dupla_cli` continuam disponíveis. Para atualizar uma instalação feita a partir do código-fonte, obtenha a nova versão do repositório e repita a instalação. Essa instalação local não publica o projeto em um índice nem disponibiliza automaticamente novas versões.
 
 ## Testes
 
