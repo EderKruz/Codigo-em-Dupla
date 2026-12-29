@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.resources
 import re
 import subprocess
 import sys
@@ -38,7 +39,15 @@ def gravar(destino: Path, conteudo: str) -> None:
     print(f"Criado: {destino}")
 
 
-def copiar_modelo(origem: Path, destino: Path) -> None:
+def diretorio_modelos():
+    """No repositório usa arquivos locais; no zipapp usa os recursos incluídos."""
+    modelos = ROOT / "modelos"
+    if modelos.is_dir():
+        return modelos
+    return importlib.resources.files("modelos")
+
+
+def copiar_modelo(origem, destino: Path) -> None:
     """Copia os bytes do modelo sem alterar sua codificação ou quebras de linha."""
     conteudo = origem.read_bytes()
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -49,7 +58,8 @@ def copiar_modelo(origem: Path, destino: Path) -> None:
 
 def iniciar(args: argparse.Namespace) -> None:
     pasta = args.destino / "docs" / "dupla"
-    fontes = [(ROOT / "modelos" / origem, pasta / alvo) for origem, alvo in MODELOS.items()]
+    modelos = diretorio_modelos()
+    fontes = [(modelos.joinpath(origem), pasta / alvo) for origem, alvo in MODELOS.items()]
     ausentes = [str(fonte) for fonte, _ in fontes if not fonte.is_file()]
     conflitos = [str(alvo) for _, alvo in fontes if alvo.exists()]
     if ausentes:
@@ -107,6 +117,17 @@ def evidencia(args: argparse.Namespace) -> None:
     destino = args.destino / "docs" / "dupla" / "evidencias" / f"{args.id}.md"
     if destino.exists():
         raise ValueError(f"Arquivo já existe: {destino}")
+    itens = args.item or []
+    resultados = {"passou": "Passou", "falhou": "Falhou", "nao-executado": "Não executado"}
+    for item in itens:
+        if item[2] not in resultados:
+            raise ValueError("Resultado inválido; use passou, falhou ou nao-executado.")
+        if not item[0].strip() or not item[1].strip() or not item[3].strip():
+            raise ValueError("Alegação, evidência e limitação não podem estar vazias.")
+    linhas_evidencia = [
+        f"| {texto(alegacao)} | {texto(fonte)} | Declarado: {resultados[resultado]} | {texto(limite)} |"
+        for alegacao, fonte, resultado, limite in itens
+    ] or ["| Pendente de decisão | Não coletada | Não verificado | Não informada |"]
     versao = "Não coletada"
     if args.git:
         try:
@@ -123,7 +144,7 @@ Ambiente (informado): Pendente de decisão
 
 | Alegação (informada) | Evidência e origem | Resultado | Limitação |
 |---|---|---|---|
-| Pendente de decisão | Não coletada | Não verificado | Não informada |
+{chr(10).join(linhas_evidencia)}
 
 ## Riscos que podem contrariar as alegações
 
@@ -146,7 +167,7 @@ Pendente de decisão
 Pendente de decisão
 
 Gerado a partir do modelo A.5 de *Código em Dupla*, Ederson da Cruz (CC BY 4.0).
-Este documento não executa testes nem comprova a correção da mudança.
+As evidências e os resultados da tabela são declarações informadas pela pessoa. Este documento não executa testes nem comprova a correção da mudança.
 """
     gravar(destino, conteudo)
 
@@ -227,7 +248,7 @@ Este registro é uma proposta; sua criação não representa aprovação.
 
 
 def impacto(args: argparse.Namespace) -> None:
-    origem = ROOT / "modelos" / "A09-registro-de-decisao-de-impacto.md"
+    origem = diretorio_modelos().joinpath("A09-registro-de-decisao-de-impacto.md")
     destino = args.destino / "docs" / "dupla" / "impactos" / f"{args.id}.md"
     if not origem.is_file():
         raise ValueError(f"Modelo A.9 não encontrado: {origem}")
@@ -235,6 +256,61 @@ def impacto(args: argparse.Namespace) -> None:
         raise ValueError(f"Arquivo já existe: {destino}")
     copiar_modelo(origem, destino)
     print("Preencha e revise o registro com as pessoas responsáveis.")
+
+
+def artefatos(destino: Path, identificador: str) -> list[tuple[str, Path]]:
+    base = destino / "docs" / "dupla"
+    return [("Contrato", base / "tarefas" / f"{identificador}.md"),
+            ("Prontidão", base / "prontidao" / f"{identificador}.md"),
+            ("Dossiê", base / "evidencias" / f"{identificador}.md")]
+
+
+def estado_artefatos(destino: Path, identificador: str) -> list[tuple[str, Path, str | None]]:
+    resultado = []
+    for nome, caminho in artefatos(destino, identificador):
+        if caminho.is_file():
+            resultado.append((nome, caminho, caminho.read_text(encoding="utf-8")))
+        elif caminho.exists():
+            raise ValueError(f"O caminho do artefato não é um arquivo: {caminho}")
+        else:
+            resultado.append((nome, caminho, None))
+    return resultado
+
+
+def situacao(conteudo: str | None) -> str:
+    if conteudo is None:
+        return "Não encontrado"
+    marcadores = ("pendente de decisão", "não verificado", "não avaliado", "não informada", "não coletada", "não executado")
+    if not conteudo.strip() or any(marcador in conteudo.casefold() for marcador in marcadores):
+        return "Encontrado; revisar pendências sinalizadas"
+    return "Encontrado; revisar conteúdo"
+
+
+def status(args: argparse.Namespace) -> None:
+    print(f"Artefatos da tarefa {args.id}:")
+    for nome, caminho, conteudo in estado_artefatos(args.destino, args.id):
+        print(f"- {nome}: {situacao(conteudo)} ({caminho})")
+    print("A consulta de marcadores é limitada e não aprova o trabalho.")
+
+
+def relatorio(args: argparse.Namespace) -> None:
+    saida = args.destino / "docs" / "dupla" / "relatorios" / f"{args.id}.md"
+    if saida.exists():
+        raise ValueError(f"Arquivo já existe: {saida}")
+    itens = estado_artefatos(args.destino, args.id)
+    if all(conteudo is None for _, _, conteudo in itens):
+        raise ValueError("Nenhum contrato, prontidão ou dossiê encontrado para esse identificador.")
+    linhas = [f"# Relatório de entrega: {args.id}", "", f"Data: {date.today().isoformat()}", "",
+              "Compilação local dos artefatos existentes. Conteúdo reproduzido como informado; revisar antes de compartilhar.", ""]
+    for nome, caminho, conteudo in itens:
+        linhas.extend([f"## {nome}", "", f"Fonte: `{caminho.name}`", ""])
+        if conteudo is None:
+            linhas.extend(["Não encontrado.", ""])
+        else:
+            linhas.extend([f"> {linha}" if linha else ">" for linha in conteudo.splitlines()])
+            linhas.append("")
+    linhas.extend(["A geração deste relatório não executa testes, não valida resultados e não representa aprovação.", ""])
+    gravar(saida, "\n".join(linhas))
 
 
 def parser() -> argparse.ArgumentParser:
@@ -254,6 +330,8 @@ def parser() -> argparse.ArgumentParser:
     ev.add_argument("id", type=identificador)
     ev.add_argument("--destino", type=Path, default=Path.cwd())
     ev.add_argument("--git", action="store_true", help="Coletar apenas o commit HEAD local")
+    ev.add_argument("--item", action="append", nargs=4, metavar=("ALEGACAO", "EVIDENCIA", "RESULTADO", "LIMITACAO"),
+                    help="Registrar item declarado; resultado: passou, falhou ou nao-executado. Pode ser repetido.")
     ev.set_defaults(func=evidencia)
     pron = sub.add_parser("prontidao", help="Avaliar lacunas antes da delegação")
     pron.add_argument("id", type=identificador)
@@ -269,6 +347,12 @@ def parser() -> argparse.ArgumentParser:
     imp.add_argument("id", type=identificador)
     imp.add_argument("--destino", type=Path, default=Path.cwd())
     imp.set_defaults(func=impacto)
+    for nome, funcao, ajuda in (("status", status, "Consultar artefatos de uma tarefa"),
+                                ("relatorio", relatorio, "Compilar artefatos em Markdown")):
+        comando = sub.add_parser(nome, help=ajuda)
+        comando.add_argument("id", type=identificador)
+        comando.add_argument("--destino", type=Path, default=Path.cwd())
+        comando.set_defaults(func=funcao)
     return p
 
 

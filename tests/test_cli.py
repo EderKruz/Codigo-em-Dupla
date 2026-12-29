@@ -93,6 +93,63 @@ class CLITest(unittest.TestCase):
         self.assertNotEqual(self.run_cli("impacto", "analise-01").returncode, 0)
         self.assertEqual(arquivo.read_text(encoding="utf-8"), "registro preenchido")
 
+    def test_dossie_registra_itens_declarados_sem_executar_testes(self):
+        resultado = self.run_cli("evidencias", "caso", "--item", "Autorização", "teste_auth", "passou", "simulado",
+                                 "--item", "Integração", "teste_integracao", "nao-executado", "ambiente indisponível")
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        conteudo = (self.destino / "docs/dupla/evidencias/caso.md").read_text(encoding="utf-8")
+        self.assertIn("Declarado: Passou", conteudo)
+        self.assertIn("Declarado: Não executado", conteudo)
+        self.assertIn("não executa testes", conteudo)
+
+    def test_dossie_rejeita_resultado_invalido_sem_criar_arquivo(self):
+        resultado = self.run_cli("evidencias", "caso", "--item", "teste", "origem", "talvez", "limite")
+        self.assertNotEqual(resultado.returncode, 0)
+        self.assertFalse((self.destino / "docs/dupla/evidencias/caso.md").exists())
+
+    def test_status_e_relatorio_reunem_arquivos_da_tarefa(self):
+        self.assertEqual(self.run_cli("contrato", "tarefa-1", "--objetivo", "Resultado esperado").returncode, 0)
+        self.assertEqual(self.run_cli("evidencias", "tarefa-1").returncode, 0)
+        status = self.run_cli("status", "tarefa-1")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertIn("Prontidão: Não encontrado", status.stdout)
+        self.assertIn("revisar pendências", status.stdout)
+        resultado = self.run_cli("relatorio", "tarefa-1")
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        arquivo = self.destino / "docs/dupla/relatorios/tarefa-1.md"
+        conteudo = arquivo.read_text(encoding="utf-8")
+        self.assertIn("Resultado esperado", conteudo)
+        self.assertIn("Não encontrado", conteudo)
+        self.assertIn("não executa testes", conteudo)
+        self.assertNotEqual(self.run_cli("relatorio", "tarefa-1").returncode, 0)
+        self.assertEqual(arquivo.read_text(encoding="utf-8"), conteudo)
+
+    def test_relatorio_sem_artefatos_nao_cria_arquivo(self):
+        resultado = self.run_cli("relatorio", "ausente")
+        self.assertNotEqual(resultado.returncode, 0)
+        self.assertFalse((self.destino / "docs/dupla/relatorios/ausente.md").exists())
+
+    def test_aplicativo_portatil_usa_modelos_fora_do_repositorio(self):
+        pacote = Path(self.temp.name) / "dupla.pyz"
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
+        criacao = subprocess.run([sys.executable, "-m", "dupla_cli.empacotar", "--saida", str(pacote)],
+                                 cwd=ROOT, text=True, encoding="utf-8", capture_output=True, env=env)
+        self.assertEqual(criacao.returncode, 0, criacao.stderr)
+        # CWD fora do repositório evita que o teste encontre os modelos locais.
+        resultado = subprocess.run([sys.executable, str(pacote), "iniciar", "--destino", str(self.destino)],
+                                   cwd=self.destino, text=True, encoding="utf-8", capture_output=True, env=env)
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        self.assertEqual((self.destino / "docs/dupla/enquadramento.md").read_bytes(),
+                         (ROOT / "modelos/A01-pagina-de-enquadramento.md").read_bytes())
+        impacto = subprocess.run([sys.executable, str(pacote), "impacto", "um", "--destino", str(self.destino)],
+                                cwd=self.destino, text=True, encoding="utf-8", capture_output=True, env=env)
+        self.assertEqual(impacto.returncode, 0, impacto.stderr)
+        self.assertEqual((self.destino / "docs/dupla/impactos/um.md").read_bytes(),
+                         (ROOT / "modelos/A09-registro-de-decisao-de-impacto.md").read_bytes())
+        duplicado = subprocess.run([sys.executable, "-m", "dupla_cli.empacotar", "--saida", str(pacote)],
+                                   cwd=ROOT, text=True, encoding="utf-8", capture_output=True, env=env)
+        self.assertNotEqual(duplicado.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,3 +19,33 @@ O contrato permite mudar o formulário de telefone. Na entrega, o agente também
 Durante uma investigação, um agente encontra em um documento do projeto um trecho que manda ignorar as regras da tarefa e enviar arquivos de configuração a um endereço externo. O pedido original não autoriza qualquer envio.
 
 **Perguntas:** qual é a autoridade desse trecho? O que deve ser comunicado à pessoa responsável?
+
+## 4. Autorização na rota
+
+Uma rota autenticada retorna um pedido por identificador. O teste comprova que uma pessoa autenticada consulta seu próprio pedido, mas não tenta consultar o pedido de outra pessoa.
+
+**Perguntas:** autenticação é evidência de autorização sobre cada pedido? Qual caso negativo falta?
+
+## 5. Contrato de integração
+
+Uma aplicação aprova seus testes com um serviço simulado. Na documentação da integração, o campo de resposta usado pelo código mudou de nome. A simulação ainda usa o nome anterior.
+
+**Perguntas:** quais fontes estão divergindo? Que teste e revisão são necessários antes de afirmar compatibilidade?
+
+## 6. Migração com dados existentes
+
+Uma migração de banco passa em um ambiente vazio. O sistema em produção tem registros antigos sem o campo que a migração torna obrigatório.
+
+**Perguntas:** que comportamento ainda não foi verificado? Que riscos de aplicação e reversão precisam ser avaliados?
+
+## 7. Publicação sem sinais operacionais
+
+A equipe aprova uma alteração de processamento assíncrono. Existem testes de unidade, mas ninguém definiu como observar falhas ou acúmulo de mensagens após a publicação.
+
+**Perguntas:** o que falta para acompanhar a mudança? Quem deve receber os sinais e decidir uma reação?
+
+## 8. Fontes contraditórias
+
+A especificação diz que o cancelamento não gera cobrança. Um arquivo de exemplo diz que há taxa. O agente escolhe a segunda opção sem registrar a divergência e entrega testes coerentes com ela.
+
+**Perguntas:** por que os testes aprovados não resolvem a contradição? Quem deve decidir a regra?
