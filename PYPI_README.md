@@ -6,14 +6,14 @@ A ferramenta ajuda a organizar contexto, contratos e evidências. Os arquivos ge
 
 ## Requisitos e instalação
 
-Python 3.10 ou superior. A CLI não possui dependências externas em tempo de execução. Após a publicação do pacote no PyPI, a instalação poderá ser feita em um ambiente virtual com:
+Python 3.10 ou superior. A CLI não possui dependências externas em tempo de execução. Para instalar em um ambiente virtual:
 
 ```bash
 python -m pip install codigo-em-dupla-cli
 dupla --help
 ```
 
-Até a publicação, siga as [instruções de instalação a partir do repositório](https://github.com/EderKruz/Codigo-em-Dupla/blob/main/dupla_cli/README.md#instalação-local).
+Para outras opções de uso, siga as [instruções de instalação a partir do repositório](https://github.com/EderKruz/Codigo-em-Dupla/blob/main/dupla_cli/README.md#instalação-local).
 
 ## Uso
 
