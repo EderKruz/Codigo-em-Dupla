@@ -12,6 +12,9 @@ Aqui estão, em formato editável, os artefatos que o livro apresenta. A ideia �
 | `checklists/` | O checklist de cada capítulo, com caixas de marcação | Final de cada capítulo |
 | `AGENTS.md` | Exemplo de instruções persistentes para um repositório | Capítulo 2 |
 | `skills/` | Cinco habilidades no formato aberto Agent Skills: `discovery-regras`, `requisitos-bdd`, `validacao-pares`, `contrato-de-tarefa` e `dossie-de-evidencias` | Capítulos 2 a 5 |
+| `dupla_cli/` | CLI local para iniciar artefatos, criar contratos, dossiês e decisões e avaliar prontidão | Aplicação complementar |
+| `exemplos/` | Caso fictício de aplicação dos artefatos | Aplicação complementar |
+| `laboratorio/` | Exercícios de revisão de entregas e respostas comentadas | Aplicação complementar |
 
 ## Sequência sugerida das skills
 
@@ -25,6 +28,8 @@ As três primeiras vêm da Esteira de Desenvolvimento ByteCod3, que cobre o que 
 2. **AGENTS.md:** copie para a raiz do repositório e substitua cada trecho entre colchetes. Mantenha curto, com dono e data de revisão.
 3. **Skills:** copie a pasta da habilidade para o diretório de skills da ferramenta de agente usada pela equipe. Leia o `SKILL.md` antes de instalar; uma habilidade é contexto com autoridade e merece a mesma revisão de qualquer dependência (Capítulo 6).
 4. **Checklists:** use na revisão de PR ou cole na descrição da tarefa.
+5. **DUPLA CLI:** consulte o [guia de uso](dupla_cli/README.md). Com Python 3.10 ou superior, execute `python -m dupla_cli --help` na raiz desta cópia do repositório.
+6. **Exemplo e laboratório:** acompanhe o [caso de alteração de telefone](exemplos/alteracao-telefone/README.md) e pratique no [laboratório de revisão](laboratorio/README.md).
 
 ## Antes de instalar qualquer skill
 
