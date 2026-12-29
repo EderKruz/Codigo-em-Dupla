@@ -150,6 +150,13 @@ class CLITest(unittest.TestCase):
                                    cwd=ROOT, text=True, encoding="utf-8", capture_output=True, env=env)
         self.assertNotEqual(duplicado.returncode, 0)
 
+    def test_modelos_do_pacote_instalado_tem_prioridade(self):
+        fonte_instalada = Path(self.temp.name) / "modelos-instalados"
+        fonte_instalada.mkdir()
+        with patch.object(cli.importlib.util, "find_spec", return_value=object()), \
+             patch.object(cli.importlib.resources, "files", return_value=fonte_instalada):
+            self.assertEqual(cli.diretorio_modelos(), fonte_instalada)
+
 
 if __name__ == "__main__":
     unittest.main()

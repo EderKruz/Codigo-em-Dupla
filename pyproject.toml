@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codigo-em-dupla-cli"
+version = "0.1.0"
+description = "Ferramenta local de apoio ao Método DUPLA"
+readme = "dupla_cli/README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Ederson da Cruz"}]
+dependencies = []
+
+[project.scripts]
+dupla = "dupla_cli.cli:main"
+
+[tool.setuptools]
+packages = ["dupla_cli", "dupla_cli.modelos"]
+include-package-data = true
+
+[tool.setuptools.package-dir]
+"dupla_cli.modelos" = "modelos"
+
+[tool.setuptools.package-data]
+"dupla_cli.modelos" = ["*.md"]

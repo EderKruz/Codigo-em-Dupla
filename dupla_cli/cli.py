@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.resources
+import importlib.util
 import re
 import subprocess
 import sys
@@ -40,7 +41,9 @@ def gravar(destino: Path, conteudo: str) -> None:
 
 
 def diretorio_modelos():
-    """No repositório usa arquivos locais; no zipapp usa os recursos incluídos."""
+    """Usa os recursos do pacote, da cópia do repositório ou do zipapp."""
+    if importlib.util.find_spec("dupla_cli.modelos") is not None:
+        return importlib.resources.files("dupla_cli.modelos")
     modelos = ROOT / "modelos"
     if modelos.is_dir():
         return modelos

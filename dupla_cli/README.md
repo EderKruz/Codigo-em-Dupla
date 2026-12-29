@@ -4,7 +4,7 @@ Ferramenta local para criar artefatos do Método DUPLA a partir dos modelos de *
 
 ## Requisitos e execução
 
-Python 3.10 ou superior. Não há dependências externas em tempo de execução. Baixe ou clone o repositório completo e execute os comandos na sua raiz; a CLI usa os modelos originais da pasta `modelos/`. Também é possível criar um arquivo portátil, conforme a seção abaixo.
+Python 3.10 ou superior. Não há dependências externas em tempo de execução. Você pode executar a CLI na raiz de uma cópia do repositório, instalá-la em um ambiente virtual ou criar um arquivo portátil, conforme as seções abaixo.
 
 No Windows, se `python` não estiver disponível, use `py` no lugar. Para destinos com espaços, use aspas. Os exemplos abaixo usam `./meu-projeto` como diretório de destino, previamente existente.
 
@@ -52,6 +52,24 @@ Depois, copie `dupla.pyz` para outro diretório e execute `python CAMINHO/dupla.
 
 Todos os comandos preservam arquivos existentes; escolha outro identificador se o destino já existir. Identificadores aceitam letras sem acento, números, hífen e sublinhado. A ferramenta cria diretórios de destino necessários e não instala skills, altera configurações ou executa comandos informados no contrato.
 
+## Instalação local
+
+Na raiz de uma cópia completa do repositório, crie e ative um ambiente virtual Python. Com esse ambiente ativo, instale o projeto:
+
+```bash
+python -m pip install .
+dupla --help
+```
+
+O `pip` poderá precisar acessar um índice de pacotes para obter o setuptools usado na construção. A instalação da CLI não exige dependências externas em tempo de execução. Os modelos são incluídos no pacote e preservam sua atribuição e licença. Após a instalação, use `dupla` em qualquer diretório com o ambiente virtual ativo:
+
+```bash
+dupla iniciar --destino "./meu-projeto" --previa
+dupla contrato tarefa-01 --destino "./meu-projeto"
+```
+
+Os comandos `python -m dupla_cli` continuam disponíveis. Para atualizar, obtenha a nova versão do repositório e repita a instalação. Essa instalação local não publica o projeto em um índice nem disponibiliza automaticamente novas versões.
+
 ## Testes
 
 Na raiz do repositório:
@@ -59,5 +77,7 @@ Na raiz do repositório:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+O teste de instalação é opcional porque cria um ambiente virtual e o `pip` pode precisar baixar o setuptools. No PowerShell, execute `$env:DUPLA_TESTAR_INSTALACAO = '1'` e, em seguida, `python -m unittest discover -s tests -p test_instalacao.py -v`. Em shells Unix, execute `DUPLA_TESTAR_INSTALACAO=1 python -m unittest discover -s tests -p test_instalacao.py -v`.
 
 Os modelos são distribuídos sob a licença informada no `LICENSE` da raiz; os arquivos copiados preservam a atribuição original. O código segue a licença do repositório nesta versão.
