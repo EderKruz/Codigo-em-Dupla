@@ -25,7 +25,7 @@ class TesteInstalacao(unittest.TestCase):
             fonte.mkdir()
             for nome in ("dupla_cli", "modelos"):
                 shutil.copytree(ROOT / nome, fonte / nome, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-            for nome in ("pyproject.toml", "LICENSE"):
+            for nome in ("pyproject.toml", "LICENSE", "PYPI_README.md"):
                 shutil.copyfile(ROOT / nome, fonte / nome)
             subprocess.run([sys.executable, "-m", "venv", str(ambiente)], check=True, capture_output=True, env=env)
             scripts = ambiente / ("Scripts" if os.name == "nt" else "bin")
