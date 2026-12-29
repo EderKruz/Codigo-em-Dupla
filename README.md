@@ -12,7 +12,7 @@ Aqui estão, em formato editável, os artefatos que o livro apresenta. A ideia �
 | `checklists/` | O checklist de cada capítulo, com caixas de marcação | Final de cada capítulo |
 | `AGENTS.md` | Exemplo de instruções persistentes para um repositório | Capítulo 2 |
 | `skills/` | Cinco habilidades no formato aberto Agent Skills: `discovery-regras`, `requisitos-bdd`, `validacao-pares`, `contrato-de-tarefa` e `dossie-de-evidencias` | Capítulos 2 a 5 |
-| `dupla_cli/` | CLI local para iniciar artefatos, criar contratos, dossiês e decisões e avaliar prontidão | Aplicação complementar |
+| `dupla_cli/` | CLI local para iniciar artefatos, criar contratos, dossiês, decisões e registros de impacto e avaliar prontidão | Aplicação complementar |
 | `exemplos/` | Caso fictício de aplicação dos artefatos | Aplicação complementar |
 | `laboratorio/` | Exercícios de revisão de entregas e respostas comentadas | Aplicação complementar |
 

@@ -4,6 +4,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from dupla_cli import cli
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,6 +73,25 @@ class CLITest(unittest.TestCase):
         resultado = self.run_cli("contrato", "../fora")
         self.assertNotEqual(resultado.returncode, 0)
         self.assertFalse((self.destino.parent / "fora.md").exists())
+
+    def test_modelos_preservam_bytes_com_crlf(self):
+        modelos = Path(self.temp.name) / "originais" / "modelos"
+        modelos.mkdir(parents=True)
+        for origem in cli.MODELOS:
+            (modelos / origem).write_bytes(b"Linha 1\r\nLinha 2\r\n")
+        with patch.object(cli, "ROOT", modelos.parent):
+            self.assertEqual(cli.main(["iniciar", "--destino", str(self.destino)]), 0)
+        self.assertEqual((self.destino / "docs/dupla/enquadramento.md").read_bytes(), b"Linha 1\r\nLinha 2\r\n")
+
+    def test_impacto_copia_a09_e_nao_sobrescreve(self):
+        resultado = self.run_cli("impacto", "analise-01")
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        arquivo = self.destino / "docs/dupla/impactos/analise-01.md"
+        original = ROOT / "modelos/A09-registro-de-decisao-de-impacto.md"
+        self.assertEqual(arquivo.read_bytes(), original.read_bytes())
+        arquivo.write_text("registro preenchido", encoding="utf-8")
+        self.assertNotEqual(self.run_cli("impacto", "analise-01").returncode, 0)
+        self.assertEqual(arquivo.read_text(encoding="utf-8"), "registro preenchido")
 
 
 if __name__ == "__main__":

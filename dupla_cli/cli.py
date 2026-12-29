@@ -38,6 +38,15 @@ def gravar(destino: Path, conteudo: str) -> None:
     print(f"Criado: {destino}")
 
 
+def copiar_modelo(origem: Path, destino: Path) -> None:
+    """Copia os bytes do modelo sem alterar sua codificação ou quebras de linha."""
+    conteudo = origem.read_bytes()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    with destino.open("xb") as arquivo:
+        arquivo.write(conteudo)
+    print(f"Criado: {destino}")
+
+
 def iniciar(args: argparse.Namespace) -> None:
     pasta = args.destino / "docs" / "dupla"
     fontes = [(ROOT / "modelos" / origem, pasta / alvo) for origem, alvo in MODELOS.items()]
@@ -54,7 +63,7 @@ def iniciar(args: argparse.Namespace) -> None:
         print("Prévia: nenhum arquivo foi criado.")
         return
     for fonte, alvo in fontes:
-        gravar(alvo, fonte.read_text(encoding="utf-8"))
+        copiar_modelo(fonte, alvo)
     print("Adapte os modelos ao projeto; eles não são uma aprovação de trabalho.")
 
 
@@ -217,6 +226,17 @@ Este registro é uma proposta; sua criação não representa aprovação.
     gravar(destino, conteudo)
 
 
+def impacto(args: argparse.Namespace) -> None:
+    origem = ROOT / "modelos" / "A09-registro-de-decisao-de-impacto.md"
+    destino = args.destino / "docs" / "dupla" / "impactos" / f"{args.id}.md"
+    if not origem.is_file():
+        raise ValueError(f"Modelo A.9 não encontrado: {origem}")
+    if destino.exists():
+        raise ValueError(f"Arquivo já existe: {destino}")
+    copiar_modelo(origem, destino)
+    print("Preencha e revise o registro com as pessoas responsáveis.")
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m dupla_cli", description="Ferramentas locais do Método DUPLA")
     sub = p.add_subparsers(dest="comando", required=True)
@@ -245,6 +265,10 @@ def parser() -> argparse.ArgumentParser:
     dec.add_argument("--titulo", required=True)
     dec.add_argument("--destino", type=Path, default=Path.cwd())
     dec.set_defaults(func=decisao)
+    imp = sub.add_parser("impacto", help="Copiar o modelo de decisão de impacto A.9")
+    imp.add_argument("id", type=identificador)
+    imp.add_argument("--destino", type=Path, default=Path.cwd())
+    imp.set_defaults(func=impacto)
     return p
 
 
