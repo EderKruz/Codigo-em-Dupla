@@ -54,12 +54,25 @@ Todos os comandos preservam arquivos existentes; escolha outro identificador se 
 
 ## Instalação local
 
-Na raiz de uma cópia completa do repositório, crie e ative um ambiente virtual Python. Com esse ambiente ativo, instale o projeto:
+Na raiz de uma cópia completa do repositório, crie um ambiente virtual e instale a CLI nele. Não é necessário ativar o ambiente para executar os comandos abaixo.
+
+**Windows — PowerShell:**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\dupla.exe --help
+```
+
+**Linux e macOS:**
 
 ```bash
-python -m pip install .
-dupla --help
+python3 -m venv .venv
+./.venv/bin/python -m pip install .
+./.venv/bin/dupla --help
 ```
+
+Se preferir ativar o ambiente virtual, siga as instruções da [documentação do Python](https://docs.python.org/3/library/venv.html#how-venvs-work). Com o ambiente ativo, o comando `dupla` pode ser usado diretamente.
 
 O `pip` poderá precisar acessar um índice de pacotes para obter o setuptools usado na construção. A instalação da CLI não exige dependências externas em tempo de execução. Os modelos são incluídos no pacote e preservam sua atribuição e licença. Após a instalação, use `dupla` em qualquer diretório com o ambiente virtual ativo:
 

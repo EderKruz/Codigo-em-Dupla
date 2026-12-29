@@ -8,6 +8,8 @@ Baixe ou clone o repositório e tenha Python 3.10 ou superior instalado. No term
 
 Em Windows, se `python` não estiver disponível, use `py`. Para caminhos com espaços, mantenha as aspas. Use dados fictícios nos primeiros testes.
 
+Se preferir instalar a ferramenta em um ambiente virtual e usar o comando `dupla`, siga as [instruções de instalação](dupla_cli/README.md#instalação-local). Os exemplos deste guia usam `python -m dupla_cli` na raiz da cópia do repositório.
+
 ## 1. Prepare o contexto
 
 Imagine a solicitação: “Permitir que uma pessoa altere o telefone cadastrado”. Identifique quem é afetado, as regras de autenticação e recuperação, as integrações e as decisões ainda abertas.
